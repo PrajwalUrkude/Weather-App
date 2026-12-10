@@ -45,7 +45,7 @@ function App() {
       setSearch("");
     }
   };
-  
+
   useEffect(() => {
     getWeather("Nagpur");
   }, []);
@@ -175,7 +175,18 @@ function App() {
           <div className="hero-info">
             <span className="eyebrow">CURRENT WEATHER</span>
             <h2>{city}</h2>
-            <p className="date">Tuesday, December 9</p>
+            <p className="date">
+              {weather
+                ? new Date(
+                    Date.now() + weather.timezone * 1000,
+                  ).toLocaleDateString("en-US", {
+                    weekday: "long",
+                    month: "long",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  })
+                : "Loading date..."}
+            </p>
 
             <div className="temperature">
               <span>
